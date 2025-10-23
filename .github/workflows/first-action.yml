@@ -1,0 +1,19 @@
+name: First Workflow
+on: workflow_dispatch
+jobs:
+  first-job:
+    #the following commented out is only used to multi-OS runners
+    # 1. Define the matrix of OS types
+    #strategy:
+      #matrix:
+        #os: [ubuntu-latest, windows-latest, macos-latest]
+    
+    # 2. Use the matrix variable to set the runner dynamically
+    #runs-on: ${{ matrix.os }} 
+    runs-on: windows-latest # Targets a Windows runner
+    steps: # These steps may not be meaningful, but we are just using them for learning the workflow
+      - name: Print greeting
+        run: echo "Hello World"
+      - name: Print goodbye
+        run: echo "Done - bye!"
+    
